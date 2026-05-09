@@ -1,7 +1,7 @@
 # Keybind Callbacks
 
-Keybind callbacks are the strongest current proof that the server plugin and client ASI can cooperate
-through the OpenMP-Plus side-channel.
+Keybind callbacks are the strongest current proof that the native open.mp
+component and client ASI can cooperate through the existing game connection.
 
 ## Concept
 
@@ -17,15 +17,15 @@ OnPlayerSAMPPKey(playerid, keyid, keystate, action[])
 ```mermaid
 sequenceDiagram
   participant P as PAWN
-  participant S as sampp_server.dll
+  participant S as omp-plus.dll
   participant A as sampp_client.asi
   participant W as WinAPI
 
   P->>S: SAMPP_BindKey(playerid, SAMPP_KEY_E, DOWN, "item_pickup")
-  S->>A: RPC SET_KEY_BIND
+  S->>A: RPC SET_KEY_BIND over native RPC 251
   A->>W: GetAsyncKeyState(E)
   W-->>A: key down
-  A->>S: RPC ON_KEY_STATE_CHANGE
+  A->>S: RPC ON_KEY_STATE_CHANGE over native RPC 251
   S->>P: OnPlayerSAMPPKey(playerid, 69, 1, "item_pickup")
 ```
 

@@ -1,7 +1,8 @@
 # Contributing
 
-OpenMP-Plus should evolve carefully. The project touches GTA SA client memory, open.mp plugin loading,
-network side-channels, and PAWN scripting. Small, verified changes are better than large untested ports.
+OpenMP-Plus should evolve carefully. The project touches GTA SA client memory,
+open.mp component loading, native RPC transport, legacy fallback transport, and
+PAWN scripting. Small, verified changes are better than large untested ports.
 
 ## Contribution Checklist
 

@@ -21,6 +21,7 @@ The following API surface is currently verified in the safe open.mp port.
 
 ```pawn
 native bool:IsUsingSAMPP(playerid);
+native bool:IsUsingOMPPlus(playerid);
 ```
 
 Use this before calling client-side features:
@@ -99,7 +100,14 @@ forward OnPlayerSAMPPJoin(playerid, bool:has_plugin);
 forward OnPlayerSAMPPConnect(address[], port);
 ```
 
-`OnPlayerSAMPPJoin` is the practical place to bind per-player keys after the side-channel handshake.
+`OnPlayerSAMPPJoin` is the compatibility callback. `OnPlayerOMPPlusReady` is the
+new native-name callback. Both are practical places to bind per-player keys after
+the native compatibility handshake.
+
+```pawn
+forward OnPlayerOMPPlusReady(playerid);
+forward OnPlayerOMPPlusKey(playerid, keyid, keystate, action[]);
+```
 
 ## Resolution API
 

@@ -19,7 +19,7 @@ examples/filterscripts/sampp_smoketest.amx
 
 Purpose:
 
-- Verify side-channel detection.
+- Verify native client detection.
 - Verify HUD RPCs.
 - Verify keybind callbacks with `F2` and `B`.
 

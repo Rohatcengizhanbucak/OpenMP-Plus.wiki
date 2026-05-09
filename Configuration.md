@@ -1,60 +1,31 @@
 # Configuration
 
-The server plugin reads open.mp `config.json` first, then falls back to legacy `server.cfg` keys.
+Native mode has very little OpenMP-Plus-specific configuration. The component is
+loaded by placing `omp-plus.dll` in the open.mp `components` directory, and its
+network traffic uses the existing player connection.
 
-## open.mp Keys
+## Component Loading
 
-OpenMP-Plus reads:
-
-| Key | Meaning |
-| --- | --- |
-| `network.port` | Game server port |
-| `network.bind` | Bind address |
-| `max_players` | Player capacity |
-
-Example:
-
-```json
-"network": {
-  "bind": "",
-  "port": 7777
-},
-"max_players": 50
-```
-
-## Legacy Fallback Keys
-
-If `config.json` values are unavailable, the plugin can fall back to:
-
-| Key | Meaning |
-| --- | --- |
-| `port` | Game server port |
-| `bind` | Bind address |
-| `maxplayers` | Player capacity |
-
-## Plugin Loading
-
-Use open.mp legacy plugin loading:
-
-```json
-"pawn": {
-  "legacy_plugins": [
-    "sampp_server"
-  ]
-}
-```
-
-The plugin file must be named:
+Recommended native install:
 
 ```text
-sampp_server.dll
+<openmp-server>/components/omp-plus.dll
 ```
 
-and placed in:
+Do not add this as the only top-level `components` list:
 
-```text
-plugins/
+```json
+"components": [
+  "omp-plus"
+]
 ```
+
+That can replace the default component set and prevent the Pawn component from
+loading. Leave the top-level `components` key absent unless your server already
+uses a complete explicit component list.
+
+If you do use an explicit list, add `omp-plus` to the complete list without
+removing the default components required by your open.mp package.
 
 ## Filterscript Loading
 
@@ -72,25 +43,54 @@ Example demo setup:
 
 Restart the server after changing `side_scripts`.
 
-## Port Conflicts
+## Legacy Fallback Plugin
 
-For a server on port `7777`, the side-channel uses `7778`.
+The old side-channel fallback uses `sampp_server.dll` as an open.mp legacy
+plugin:
 
-If the server logs show load success but the ASI never connects:
+```json
+"pawn": {
+  "legacy_plugins": [
+    "sampp_server"
+  ]
+}
+```
 
-- Check that `7778` is not used by another service.
-- Check local firewall rules.
-- Check that the client is connecting to the same server address.
-- Check the GTA folder actually contains the current `sampp_client.asi`.
+The legacy plugin reads open.mp `config.json` first, then falls back to legacy
+`server.cfg` keys.
+
+open.mp keys:
+
+| Key | Meaning |
+| --- | --- |
+| `network.port` | Game server port |
+| `network.bind` | Bind address |
+| `max_players` | Player capacity |
+
+Legacy fallback keys:
+
+| Key | Meaning |
+| --- | --- |
+| `port` | Game server port |
+| `bind` | Bind address |
+| `maxplayers` | Player capacity |
+
+Legacy mode opens `server_port + 1`. Native mode does not.
 
 ## Runtime Logs
 
-Useful log lines:
+Native component success:
 
 ```text
-[SA-MP+] Loaded
-[SA-MP+] Using server port 7777, SA-MP+ port 7778, max players 50
-[SA-MP+] Player connecting, has the SA-MP+ plugin: 1
+[OpenMP-Plus] Native INetwork transport loaded on RPC 251.
 ```
 
-If `has the SA-MP+ plugin` is `0`, the server plugin is loaded but the client ASI is not connected.
+Client native transport success:
+
+```text
+Starting native open.mp RakClient mode
+Native RakClient transport registered RPC 251
+```
+
+If the server logs `Pawn component not found`, the open.mp Pawn component did not
+load. The usual cause is an incomplete top-level `components` list.

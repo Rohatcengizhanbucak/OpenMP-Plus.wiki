@@ -1,24 +1,31 @@
 # OpenMP-Plus Wiki
 
-OpenMP-Plus is an open.mp-focused modernization branch of the archived SA-MP+ project.
-It keeps the original SA-MP+ side-channel idea, makes the server plugin load under open.mp,
-and re-enables client features in a conservative safe-client mode.
+OpenMP-Plus is an open.mp-focused modernization branch of the archived SA-MP+
+project.
 
-This wiki documents the current Windows build, PAWN API, safe ASI behavior, demo filterscripts,
-build process, release policy, troubleshooting workflow, and porting roadmap.
+The current default architecture is native open.mp transport: the server side is
+`omp-plus.dll` loaded as an open.mp component, and the client ASI sends custom
+RPC `251` through the game's existing RakClient connection. The old
+`server_port + 1` side-channel remains in the tree only as a legacy fallback.
+
+This wiki documents the current Windows build, install layout, PAWN API, safe
+ASI behavior, demo filterscripts, build process, release policy,
+troubleshooting workflow, and porting roadmap.
 
 ## Current Project State
 
 | Area | Status |
 | --- | --- |
-| open.mp server plugin | Windows DLL shipped and tested |
-| Client ASI | Safe Windows ASI shipped and tested |
+| Native open.mp component | `components/omp-plus.dll` |
+| Legacy plugin fallback | `plugins/sampp_server.dll`, fallback only |
+| Client ASI | `sampp_client.asi`, native RakClient transport by default |
+| Extra UDP port | Not required in native mode |
 | Linux server binary | Not shipped yet |
 | Direct3D hooks | Not enabled in safe ASI |
 | DirectInput hooks | Not enabled in safe ASI |
-| Side-channel handshake | Verified |
-| HUD component toggles | Verified |
-| Keybind callbacks | Verified |
+| Native compatibility handshake | RPC `251` |
+| HUD component toggles | Verified safe feature subset |
+| Keybind callbacks | Verified safe feature subset |
 | Demo filterscripts | Smoke, item pickup, and TextDraw menu demos |
 
 ## First Links
@@ -38,23 +45,48 @@ build process, release policy, troubleshooting workflow, and porting roadmap.
 - [[Roadmap]]
 - [[FAQ]]
 
+## Install Summary
+
+Server side:
+
+```text
+<openmp-server>/components/omp-plus.dll
+<openmp-server>/qawno/include/sampp.inc
+<openmp-server>/filterscripts/*.amx   optional demos
+```
+
+Client side:
+
+```text
+<gta-sa>/sampp_client.asi
+<gta-sa>/<ASI loader DLLs if not already installed>
+```
+
+Use matching server and client artifacts from the same build or release. A new
+ASI with an old server component, or the opposite, can leave
+`IsUsingSAMPP(playerid)` at `0`.
+
 ## What Is Safe Mode?
 
-The default `sampp_client.asi` is intentionally limited. It connects to the SA-MP+ side-channel,
-handles a small set of direct RPC features, and polls keyboard state with WinAPI for keybind callbacks.
-It does not install the archived Direct3D or DirectInput hook bundle.
+The default `sampp_client.asi` is intentionally limited. It uses the existing
+game RakClient connection, handles a small set of direct RPC features, and polls
+keyboard state with WinAPI for keybind callbacks.
 
-That tradeoff matters: the port is designed to be expanded one verified feature group at a time,
-instead of shipping the original full-hook client and risking crashes on GTA SA 1.0 US or open.mp clients.
+It does not install the archived Direct3D or DirectInput hook bundle. That
+tradeoff matters: the port is designed to expand one verified feature group at a
+time instead of shipping the original full-hook client and risking crashes on
+GTA SA 1.0 US or open.mp clients.
 
 ## Verified Live Tests
 
-The current build has been tested with GTA SA 1.0 US and an open.mp 0.3DL client.
+The safe feature subset targets GTA SA 1.0 US with the open.mp/SA-MP compatible
+client.
 
 Verified:
 
 - `/sampp` reports `IsUsingSAMPP=1`.
-- Side-channel listens on `server_port + 1`.
+- Native transport uses RPC `251` on the existing game connection.
+- No `7778` side-channel port is required in native mode.
 - HUD money, ammo, weapon icon, minimap and related components can be toggled.
 - `B` triggers `action=money`.
 - `F2` triggers `action=help`.
@@ -67,24 +99,28 @@ Verified:
 Build/
   sampp.inc
   Release/
+    omp-plus.dll
     sampp_client.asi
-    sampp_server.dll
+    sampp_server.dll       legacy fallback only
 Client/
 Common/
+components/
+  omp-plus/
 Include/
-Server/
+Server/                    legacy fallback plugin source
+ThirdParty/
+  openmp-sdk/
+  openmp-network/
 examples/
   filterscripts/
-    sampp_smoketest.pwn
-    sampp_itemdemo.pwn
-    sampp_menudemo.pwn
 client-package/
+docs/
 OPENMP_PORT.md
 README.md
 ```
 
 ## Support Boundary
 
-Use the current Windows binaries for Windows testing. Do not publish Linux builds until a fresh 32-bit
-Linux build is produced and smoke-tested. Do not present the old archived installer or stale `.so`
-artifact as current.
+Use the current Windows binaries for Windows testing. Do not publish Linux builds
+until a fresh 32-bit Linux build is produced and smoke-tested. Do not present the
+old archived installer or stale `.so` artifact as current.
