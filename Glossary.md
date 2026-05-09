@@ -18,7 +18,7 @@ server mode uses `components/omp-plus.dll`.
 
 ## Native Transport
 
-The current default OpenMP-Plus transport. It sends custom RPC `251` through the
+The current default OpenMP-Plus transport. It sends custom RPC `220` through the
 existing open.mp player connection instead of opening a second UDP port.
 
 ## Side-Channel

@@ -14,7 +14,7 @@ Check:
 - An ASI loader is installed in that same GTA folder.
 - The ASI file is the current safe build.
 - The server is running the matching `components/omp-plus.dll`.
-- The server log shows the native component loaded on RPC `251`.
+- The server log shows the native component loaded on RPC `220`.
 - The server config did not disable the Pawn component.
 
 Common local mistake: copying the ASI into one GTA folder while the launcher
@@ -49,7 +49,7 @@ Expected in `log.txt` in the GTA folder:
 
 ```text
 Starting native open.mp RakClient mode
-Native RakClient transport registered RPC 251
+Native RakClient transport registered RPC 220
 ```
 
 If those lines are missing:

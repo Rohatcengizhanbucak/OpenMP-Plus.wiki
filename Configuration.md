@@ -82,14 +82,14 @@ Legacy mode opens `server_port + 1`. Native mode does not.
 Native component success:
 
 ```text
-[OpenMP-Plus] Native INetwork transport loaded on RPC 251.
+[OpenMP-Plus] Native INetwork transport loaded on RPC 220.
 ```
 
 Client native transport success:
 
 ```text
 Starting native open.mp RakClient mode
-Native RakClient transport registered RPC 251
+Native RakClient transport registered RPC 220
 ```
 
 If the server logs `Pawn component not found`, the open.mp Pawn component did not

@@ -22,10 +22,10 @@ sequenceDiagram
   participant W as WinAPI
 
   P->>S: SAMPP_BindKey(playerid, SAMPP_KEY_E, DOWN, "item_pickup")
-  S->>A: RPC SET_KEY_BIND over native RPC 251
+  S->>A: RPC SET_KEY_BIND over native RPC 220
   A->>W: GetAsyncKeyState(E)
   W-->>A: key down
-  A->>S: RPC ON_KEY_STATE_CHANGE over native RPC 251
+  A->>S: RPC ON_KEY_STATE_CHANGE over native RPC 220
   S->>P: OnPlayerSAMPPKey(playerid, 69, 1, "item_pickup")
 ```
 

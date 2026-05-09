@@ -5,7 +5,7 @@ project.
 
 The current default architecture is native open.mp transport: the server side is
 `omp-plus.dll` loaded as an open.mp component, and the client ASI sends custom
-RPC `251` through the game's existing RakClient connection. The old
+RPC `220` through the game's existing RakClient connection. The old
 `server_port + 1` side-channel remains in the tree only as a legacy fallback.
 
 This wiki documents the current Windows build, install layout, PAWN API, safe
@@ -23,7 +23,7 @@ troubleshooting workflow, and porting roadmap.
 | Linux server binary | Not shipped yet |
 | Direct3D hooks | Not enabled in safe ASI |
 | DirectInput hooks | Not enabled in safe ASI |
-| Native compatibility handshake | RPC `251` |
+| Native compatibility handshake | RPC `220` |
 | HUD component toggles | Verified safe feature subset |
 | Keybind callbacks | Verified safe feature subset |
 | Demo filterscripts | Smoke, item pickup, and TextDraw menu demos |
@@ -85,7 +85,7 @@ client.
 Verified:
 
 - `/sampp` reports `IsUsingSAMPP=1`.
-- Native transport uses RPC `251` on the existing game connection.
+- Native transport uses RPC `220` on the existing game connection.
 - No `7778` side-channel port is required in native mode.
 - HUD money, ammo, weapon icon, minimap and related components can be toggled.
 - `B` triggers `action=money`.

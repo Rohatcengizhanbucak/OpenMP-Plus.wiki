@@ -115,14 +115,14 @@ Then add:
 Server log:
 
 ```text
-[OpenMP-Plus] Native INetwork transport loaded on RPC 251.
+[OpenMP-Plus] Native INetwork transport loaded on RPC 220.
 ```
 
 Client log in the GTA folder:
 
 ```text
 Starting native open.mp RakClient mode
-Native RakClient transport registered RPC 251
+Native RakClient transport registered RPC 220
 ```
 
 In-game:

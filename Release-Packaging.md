@@ -73,7 +73,7 @@ ASI profile.
 Before publishing a release:
 
 1. Start open.mp with `components/omp-plus.dll`.
-2. Confirm native component log line for RPC `251`.
+2. Confirm native component log line for RPC `220`.
 3. Connect with `sampp_client.asi`.
 4. Run `/sampp`.
 5. Confirm `IsUsingSAMPP=1`.

@@ -8,7 +8,7 @@ behavior before the native component, safe client, and protocol are mature.
 Status: mostly complete.
 
 - open.mp native component loading.
-- Native RPC `251` over the existing game connection.
+- Native RPC `220` over the existing game connection.
 - Safe ASI native RakClient transport.
 - `IsUsingSAMPP` compatibility native.
 - `IsUsingOMPPlus` native.

@@ -37,7 +37,7 @@ flowchart LR
 The server component:
 
 - Loads from the open.mp `components` directory.
-- Registers a per-RPC handler for OpenMP-Plus RPC `251`.
+- Registers a per-RPC handler for OpenMP-Plus RPC `220`.
 - Sends client RPCs through the existing open.mp player connection.
 - Tracks per-player native handshake state.
 - Exposes PAWN natives such as `IsUsingSAMPP`, `IsUsingOMPPlus`,
@@ -51,7 +51,7 @@ The safe ASI:
 
 - Loads through an ASI loader.
 - Resolves the game's existing RakClient interface.
-- Registers OpenMP-Plus RPC `251`.
+- Registers OpenMP-Plus RPC `220`.
 - Avoids Direct3D hooks.
 - Avoids DirectInput hooks.
 - Uses WinAPI polling for safe keybind callbacks.
