@@ -21,7 +21,7 @@ SA-MP+ hook.
 | --- | --- | --- |
 | Low | HUD toggles, read-only checks | Good first candidates |
 | Medium | HUD colours, key polling, radio state | Needs smoke tests and validation |
-| High | Pause menu, mouse callbacks, D3D/Input proxy hooks | Needs narrow design |
+| High | Target-style mouse menus, D3D/Input proxy hooks | Needs narrow design and focused tests |
 | Highest | Weapon patches, checkpoint internals, cross-version GTA addresses | Avoid until foundation is mature |
 
 ## Why The Old Full Hook Client Is Not Default
@@ -32,9 +32,13 @@ during GTA SA 1.0 US load testing.
 
 The safe ASI avoids:
 
-- Direct3D hook bundle.
-- DirectInput hook bundle.
+- The archived broad Direct3D hook bundle.
+- The archived broad DirectInput hook bundle.
 - Large startup patch sets.
+
+The verified Target UI is an exception with a narrow, purpose-built overlay and
+input capture path. It should not be treated as permission to re-enable the old
+full hook client.
 
 ## Packet Handling Expectations
 
@@ -48,6 +52,10 @@ Every RPC handler should:
 - Rate limit client-originating callbacks.
 - Fail safely on malformed input.
 - Avoid trusting client data for server authority.
+
+For Target UI specifically, the client is only allowed to send `targetid` and
+`optionid`. PAWN must validate distance, player state, permissions, world,
+interior, and object validity again before applying gameplay.
 
 ## PAWN API Expectations
 

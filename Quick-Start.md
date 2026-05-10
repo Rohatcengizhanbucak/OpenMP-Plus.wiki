@@ -56,6 +56,7 @@ Copy any demo `.amx` files you want to run:
 examples/filterscripts/sampp_smoketest.amx
 examples/filterscripts/sampp_itemdemo.amx
 examples/filterscripts/sampp_menudemo.amx
+examples/filterscripts/sampp_targetdemo.amx
 ```
 
 to:
@@ -71,7 +72,8 @@ Then add them:
   "side_scripts": [
     "filterscripts/sampp_smoketest",
     "filterscripts/sampp_itemdemo",
-    "filterscripts/sampp_menudemo"
+    "filterscripts/sampp_menudemo",
+    "filterscripts/sampp_targetdemo"
   ]
 }
 ```
@@ -100,6 +102,15 @@ Then test the keybind demos:
 Press `E` near the Water Bottle item.
 
 Press `M` to open and close the TextDraw demo menu.
+
+Test the Target UI demo:
+
+```text
+/targetveh
+```
+
+Move close to the spawned Admiral, look at it, press `ALT` once, then select a
+target option.
 
 ## Restart Rule
 

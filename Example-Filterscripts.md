@@ -125,6 +125,61 @@ Key:
 | --- | --- |
 | `M` | `menu_toggle` |
 
+## sampp_targetdemo
+
+Files:
+
+```text
+examples/filterscripts/sampp_targetdemo.pwn
+examples/filterscripts/sampp_targetdemo.amx
+```
+
+Purpose:
+
+- Demonstrate the server-driven Target UI.
+- Spawn a demo Admiral vehicle with `/targetveh`.
+- Show a named target prompt before the menu opens.
+- Open an ImGui interaction menu with `ALT`.
+- Validate every selection again on the server.
+- Demonstrate vehicle actions such as engine, hood, trunk, doors, and lock.
+
+Commands:
+
+```text
+/targetveh
+/targetvehicle
+/targetinfo
+/targethelp
+/targetclear
+```
+
+Target options:
+
+| Option | Action |
+| --- | --- |
+| `seat` | Put the player in the demo vehicle |
+| `engine` | Toggle engine state |
+| `hood` | Open or close the hood |
+| `trunk` | Open or close the trunk |
+| `doors` | Open or close physical doors |
+| `lock` | Lock or unlock the vehicle |
+
+Important PAWN pattern:
+
+```pawn
+SAMPP_TargetBegin(playerid, targetid, "Demo Vehicle", TARGET_DEMO_TTL_MS, flags);
+SAMPP_TargetAddOption(playerid, targetid, TARGET_OPTION_ENGINE, "Turn Engine On", "engine");
+SAMPP_TargetCommit(playerid, targetid);
+```
+
+Selection is handled through:
+
+```pawn
+public OnPlayerOMPPlusTargetSelect(playerid, targetid, optionid)
+```
+
+See [[Target UI]] for the full design notes.
+
 ## Loading All Demos
 
 ```json
@@ -132,7 +187,8 @@ Key:
   "side_scripts": [
     "filterscripts/sampp_smoketest",
     "filterscripts/sampp_itemdemo",
-    "filterscripts/sampp_menudemo"
+    "filterscripts/sampp_menudemo",
+    "filterscripts/sampp_targetdemo"
   ]
 }
 ```

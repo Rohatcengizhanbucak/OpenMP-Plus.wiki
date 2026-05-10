@@ -41,7 +41,8 @@ Target:
 Build/Release/sampp_client.asi
 ```
 
-The safe ASI should not depend on Direct3D or DirectInput DLLs.
+The safe ASI should avoid the archived broad hook bundle. The verified Target UI
+may use a narrow Direct3D9 ImGui overlay and focused input capture path.
 
 Expected dependencies include:
 
@@ -91,6 +92,7 @@ Example:
 qawno\pawncc.exe examples\filterscripts\sampp_smoketest.pwn -iqawno\include -oexamples\filterscripts\sampp_smoketest.amx
 qawno\pawncc.exe examples\filterscripts\sampp_itemdemo.pwn -iqawno\include -oexamples\filterscripts\sampp_itemdemo.amx
 qawno\pawncc.exe examples\filterscripts\sampp_menudemo.pwn -iqawno\include -oexamples\filterscripts\sampp_menudemo.amx
+qawno\pawncc.exe examples\filterscripts\sampp_targetdemo.pwn -iqawno\include -oexamples\filterscripts\sampp_targetdemo.amx
 ```
 
 ## Linux

@@ -90,6 +90,7 @@ Copy compiled demo filterscripts:
 examples/filterscripts/sampp_smoketest.amx
 examples/filterscripts/sampp_itemdemo.amx
 examples/filterscripts/sampp_menudemo.amx
+examples/filterscripts/sampp_targetdemo.amx
 ```
 
 to:
@@ -105,7 +106,8 @@ Then add:
   "side_scripts": [
     "filterscripts/sampp_smoketest",
     "filterscripts/sampp_itemdemo",
-    "filterscripts/sampp_menudemo"
+    "filterscripts/sampp_menudemo",
+    "filterscripts/sampp_targetdemo"
   ]
 }
 ```

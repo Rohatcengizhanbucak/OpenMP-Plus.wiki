@@ -70,9 +70,17 @@ for individual keys.
 
 ## Does the safe ASI hook DirectInput?
 
-No. The current safe keybind implementation uses WinAPI keyboard polling.
+Simple keybind callbacks use WinAPI keyboard polling. Target UI uses a narrow
+input capture path so the ImGui menu can receive mouse and keyboard focus. The
+old broad DirectInput hook bundle is not enabled.
 
 ## Does the safe ASI hook Direct3D?
 
-No. D3D overlay and full hook features are future opt-in work, not the default
-current client.
+Target UI uses a narrow Direct3D9 ImGui overlay. The old broad Direct3D hook
+bundle is not enabled.
+
+## How does Target UI decide what I am looking at?
+
+It does not decide on the client. PAWN/server code decides what context is
+valid, sends a target title and options, and validates the selected option again
+on the server. See [[Target UI]].

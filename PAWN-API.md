@@ -93,6 +93,63 @@ public OnPlayerSAMPPKey(playerid, keyid, keystate, action[])
 }
 ```
 
+### Target UI
+
+Target UI is the server-driven world interaction menu. PAWN publishes a target
+context, the client renders a named prompt and ImGui menu, and the server
+receives only `targetid + optionid` when the player selects an option.
+
+```pawn
+native SAMPP_TargetBegin(playerid, targetid, const title[], ttl_ms = 500, flags = 0);
+native SAMPP_TargetAddOption(playerid, targetid, optionid, const label[], const icon[] = "", bool:enabled = true);
+native SAMPP_TargetCommit(playerid, targetid);
+native SAMPP_TargetClear(playerid);
+forward OnPlayerOMPPlusTargetMode(playerid, targetid, bool:opened);
+forward OnPlayerOMPPlusTargetSelect(playerid, targetid, optionid);
+```
+
+Feature gate:
+
+```pawn
+if (!IsUsingSAMPP(playerid) || !SAMPP_HasFeature(playerid, SAMPP_FEATURE_TARGET))
+{
+    return 1;
+}
+```
+
+Basic publication pattern:
+
+```pawn
+new targetid = 1000000 + vehicleid;
+
+SAMPP_TargetBegin(playerid, targetid, "Vehicle", 1000);
+SAMPP_TargetAddOption(playerid, targetid, 1, "Enter Vehicle", "seat");
+SAMPP_TargetAddOption(playerid, targetid, 2, "Toggle Engine", "engine");
+SAMPP_TargetCommit(playerid, targetid);
+```
+
+Always validate again when the player selects an option:
+
+```pawn
+public OnPlayerOMPPlusTargetSelect(playerid, targetid, optionid)
+{
+    if (!IsPlayerStillAllowedToUseTarget(playerid, targetid))
+    {
+        return 1;
+    }
+
+    switch (optionid)
+    {
+        case 1: PutPlayerInTargetVehicle(playerid, targetid);
+        case 2: ToggleTargetVehicleEngine(playerid, targetid);
+    }
+    return 1;
+}
+```
+
+See [[Target UI]] for the full lifecycle, ID design, TTL/refresh guidance, and
+vehicle demo behavior.
+
 ## Connection Callbacks
 
 ```pawn

@@ -15,7 +15,7 @@ flowchart LR
   N --> O["open.mp INetwork / RakServer"]
   O --> C["existing player RakClient connection"]
   C --> A["sampp_client.asi"]
-  A --> G["GTA SA client memory / WinAPI polling"]
+  A --> G["GTA SA client memory / WinAPI polling / narrow UI hooks"]
   A --> C
   C --> O
   O --> CB["PAWN callbacks"]
@@ -41,9 +41,10 @@ The server component:
 - Sends client RPCs through the existing open.mp player connection.
 - Tracks per-player native handshake state.
 - Exposes PAWN natives such as `IsUsingSAMPP`, `IsUsingOMPPlus`,
-  `ToggleHUDComponentForPlayer`, and `SAMPP_BindKey`.
+  `ToggleHUDComponentForPlayer`, `SAMPP_BindKey`, and `SAMPP_TargetBegin`.
 - Calls PAWN callbacks such as `OnPlayerSAMPPJoin`,
-  `OnPlayerOMPPlusReady`, and `OnPlayerSAMPPKey`.
+  `OnPlayerOMPPlusReady`, `OnPlayerSAMPPKey`, and
+  `OnPlayerOMPPlusTargetSelect`.
 
 ## Client ASI
 
@@ -52,9 +53,10 @@ The safe ASI:
 - Loads through an ASI loader.
 - Resolves the game's existing RakClient interface.
 - Registers OpenMP-Plus RPC `220`.
-- Avoids Direct3D hooks.
-- Avoids DirectInput hooks.
-- Uses WinAPI polling for safe keybind callbacks.
+- Uses WinAPI polling for simple keybind callbacks.
+- Uses a narrow Direct3D9 ImGui overlay for the verified Target UI.
+- Uses narrow input capture for the verified Target UI.
+- Avoids the archived broad Direct3D and DirectInput hook bundle.
 - Handles the currently enabled RPC groups.
 
 ## Legacy Fallback
@@ -88,6 +90,8 @@ that as the default client path. Instead:
 | `IsUsingSAMPP` / `IsUsingOMPPlus` detection | Verified |
 | HUD component toggles | Verified |
 | Keybind callbacks | Verified |
-| Full D3D overlay hooks | Not enabled |
-| Full DirectInput hooks | Not enabled |
+| Target UI prompt/menu | Verified |
+| Target UI input capture | Verified |
+| Full archived D3D hook bundle | Not enabled |
+| Full archived DirectInput hook bundle | Not enabled |
 | Checkpoint internals | Not enabled |

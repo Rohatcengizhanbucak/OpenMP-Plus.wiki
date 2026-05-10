@@ -14,7 +14,8 @@ Status: mostly complete.
 - `IsUsingOMPPlus` native.
 - HUD component toggles.
 - Keybind callbacks.
-- Smoke, item, and menu demos.
+- Target UI prompt/menu.
+- Smoke, item, TextDraw menu, and Target UI demos.
 
 ## Phase 2: Install and Diagnostics
 
@@ -91,8 +92,8 @@ Produce a current Linux server component or fallback plugin only after:
 
 Only after the safe client is stable:
 
-- Revisit Direct3D overlay features.
-- Revisit DirectInput-dependent behavior.
+- Revisit broader Direct3D overlay features beyond Target UI.
+- Revisit broader DirectInput-dependent behavior beyond Target UI.
 - Keep unsafe/full mode opt-in.
 - Document version-specific GTA addresses.
 

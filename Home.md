@@ -21,12 +21,12 @@ troubleshooting workflow, and porting roadmap.
 | Client ASI | `sampp_client.asi`, native RakClient transport by default |
 | Extra UDP port | Not required in native mode |
 | Linux server binary | Not shipped yet |
-| Direct3D hooks | Not enabled in safe ASI |
-| DirectInput hooks | Not enabled in safe ASI |
+| Target ImGui overlay | Verified narrow feature subset |
+| Target input capture | Verified narrow feature subset |
 | Native compatibility handshake | RPC `220` |
 | HUD component toggles | Verified safe feature subset |
 | Keybind callbacks | Verified safe feature subset |
-| Demo filterscripts | Smoke, item pickup, and TextDraw menu demos |
+| Demo filterscripts | Smoke, item pickup, TextDraw menu, and Target UI demos |
 
 ## First Links
 
@@ -36,6 +36,7 @@ troubleshooting workflow, and porting roadmap.
 - [[Configuration]]
 - [[PAWN API]]
 - [[Keybind Callbacks]]
+- [[Target UI]]
 - [[HUD RPCs]]
 - [[Example Filterscripts]]
 - [[Build From Source]]
@@ -69,13 +70,14 @@ ASI with an old server component, or the opposite, can leave
 ## What Is Safe Mode?
 
 The default `sampp_client.asi` is intentionally limited. It uses the existing
-game RakClient connection, handles a small set of direct RPC features, and polls
-keyboard state with WinAPI for keybind callbacks.
+game RakClient connection, handles a small set of direct RPC features, polls
+keyboard state with WinAPI for simple keybind callbacks, and enables a narrow
+Direct3D/DirectInput path for the verified Target UI.
 
-It does not install the archived Direct3D or DirectInput hook bundle. That
-tradeoff matters: the port is designed to expand one verified feature group at a
-time instead of shipping the original full-hook client and risking crashes on
-GTA SA 1.0 US or open.mp clients.
+It does not install the archived broad hook bundle. That tradeoff matters: the
+port is designed to expand one verified feature group at a time instead of
+shipping the original full-hook client and risking crashes on GTA SA 1.0 US or
+open.mp clients.
 
 ## Verified Live Tests
 
@@ -92,6 +94,9 @@ Verified:
 - `F2` triggers `action=help`.
 - `E` triggers `action=item_pickup` in the item demo.
 - `M` triggers `action=menu_toggle` in the TextDraw menu demo.
+- `/targetveh` spawns an Admiral target demo vehicle.
+- Target UI shows a named prompt, opens with `ALT`, and returns validated
+  `targetid + optionid` selections to PAWN.
 
 ## Repository Layout
 

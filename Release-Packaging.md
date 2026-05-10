@@ -26,6 +26,8 @@ OpenMP-Plus-win32.zip
       sampp_itemdemo.amx
       sampp_menudemo.pwn
       sampp_menudemo.amx
+      sampp_targetdemo.pwn
+      sampp_targetdemo.amx
   docs/
     INSTALL.md
     OPENMP_PORT.md
@@ -65,8 +67,9 @@ Safe ASI:
 Build/Release/sampp_client.asi
 ```
 
-If the ASI imports Direct3D or DirectInput libraries, it is not the current safe
-ASI profile.
+The current safe ASI profile may include the verified Target UI overlay/input
+path. Do not ship an ASI that re-enables the archived broad D3D/Input hook
+bundle as the default client.
 
 ## Smoke Test Before Release
 
@@ -81,7 +84,8 @@ Before publishing a release:
 7. Press `F2` and `B`.
 8. Run `/itemadd`, press `E`.
 9. Press `M` for the TextDraw menu.
-10. Restart server once and repeat a quick join test.
+10. Run `/targetveh`, open the target menu with `ALT`, select a vehicle option.
+11. Restart server once and repeat a quick join test.
 
 ## Versioning
 

@@ -65,6 +65,42 @@ For an interaction key:
 
 Never trust the key event alone.
 
+## Target UI Pattern
+
+Use Target UI when a nearby world entity has multiple possible actions.
+
+Recommended flow:
+
+1. Detect the best current target on the server.
+2. Build a stable `targetid`.
+3. Add only options the player may use right now.
+4. Commit a short-lived context.
+5. Clear the context when the player walks away or looks away.
+6. Re-validate everything in `OnPlayerOMPPlusTargetSelect`.
+
+Example target namespaces:
+
+| Type | ID range |
+| --- | --- |
+| Vehicle | `1000000 + vehicleid` |
+| Item | `2000000 + itemid` |
+| Door | `3000000 + doorid` |
+| NPC | `4000000 + npcid` |
+
+Do not trust option labels. Use numeric `optionid` values for gameplay.
+
+For large gamemodes, centralize target publication:
+
+```text
+Vehicle system -> proposes target options
+Door system    -> proposes target options
+NPC system     -> proposes target options
+TargetManager  -> chooses one context and calls SAMPP_TargetCommit
+```
+
+This prevents two filterscripts from overwriting each other's target context.
+See [[Target UI]] for the complete lifecycle.
+
 ## UI Toggle Pattern
 
 For TextDraw menus:

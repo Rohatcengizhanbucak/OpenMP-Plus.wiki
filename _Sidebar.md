@@ -10,6 +10,7 @@
 
 - [[PAWN API]]
 - [[Keybind Callbacks]]
+- [[Target UI]]
 - [[HUD RPCs]]
 - [[Example Filterscripts]]
 - [[Advanced Usage]]
